@@ -1,0 +1,96 @@
+---
+layout: base.njk
+title: Flying CV
+pageTitle: Alex Colbeck - Paragliding CV
+description: Paragliding qualifications, competition results, notable flights and equipment.
+---
+
+<div class="container cv">
+  <h1>Flying CV</h1>
+  <p class="lede">{{ pilot.intro }}</p>
+
+  <dl class="stats stats--compact">
+    {% for stat in pilot.stats %}
+    <div class="stat">
+      <dt>{{ stat.label }}</dt>
+      <dd>{{ stat.value | number }}{% if stat.unit %} <span class="stat-unit">{{ stat.unit }}</span>{% endif %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+
+  {% if pilot.qualifications.length %}
+  <section class="timeline" aria-labelledby="qualifications-heading">
+    <h2 id="qualifications-heading">Qualifications</h2>
+    {% for q in pilot.qualifications %}
+    <article class="timeline-item">
+      <h3>{{ q.title }}</h3>
+      <p class="dates">{{ q.issuer }}, {{ q.date }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if pilot.flights.length %}
+  <section class="timeline" aria-labelledby="cv-flights-heading">
+    <h2 id="cv-flights-heading">Notable flights</h2>
+    {% for flight in pilot.flights %}
+    <article class="timeline-item">
+      <h3>{% if flight.url %}<a href="{{ flight.url }}" rel="noopener noreferrer">{{ flight.title }}</a>{% else %}{{ flight.title }}{% endif %}</h3>
+      <p class="dates">{{ flight.date }} · {{ flight.site }}</p>
+      <p class="detail">{{ flight.summary }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if pilot.competitions.length %}
+  <section class="timeline" aria-labelledby="competitions-heading">
+    <h2 id="competitions-heading">Competitions</h2>
+    {% for c in pilot.competitions %}
+    <article class="timeline-item">
+      <h3>{{ c.event }}</h3>
+      <p class="dates">{{ c.year }}</p>
+      <p class="detail">{{ c.result }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if pilot.roles.length %}
+  <section class="timeline" aria-labelledby="roles-heading">
+    <h2 id="roles-heading">Flying roles</h2>
+    {% for r in pilot.roles %}
+    <article class="timeline-item">
+      <h3>{{ r.title }}, {{ r.organisation }}</h3>
+      <p class="dates">{{ r.dates }}</p>
+      {% if r.detail %}<p class="detail">{{ r.detail }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if pilot.equipment.length %}
+  <section class="cv-section" aria-labelledby="equipment-heading">
+    <h2 id="equipment-heading">Equipment</h2>
+    <dl class="kit-list">
+      {% for e in pilot.equipment %}
+      <div>
+        <dt>{{ e.type }}</dt>
+        <dd>{{ e.item }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if pilot.sponsors.length %}
+  <section class="cv-section" aria-labelledby="sponsors-heading">
+    <h2 id="sponsors-heading">Sponsors and support</h2>
+    <ul>
+      {% for s in pilot.sponsors %}
+      <li>{% if s.url %}<a href="{{ s.url }}" rel="noopener noreferrer">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>

@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Contact
+description: Contact Alex Colbeck about tandem flights, sponsorship or competitions.
+---
+
+<div class="container container--narrow">
+  <h1>Contact</h1>
+  <p class="lede">For tandem flights, sponsorship or competition enquiries, get in touch.</p>
+
+  <ul class="contact-methods">
+    <li><strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+    {% for link in site.links %}
+    <li><strong>{{ link.label }}:</strong> <a href="{{ link.url }}" rel="noopener noreferrer">{{ link.url | replace("https://", "") | replace("www.", "") }}</a></li>
+    {% endfor %}
+  </ul>
+</div>

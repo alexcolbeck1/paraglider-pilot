@@ -1,0 +1,46 @@
+---
+layout: base.njk
+title: Home
+pageTitle: Alex Colbeck - Paraglider pilot
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-content">
+    <h1 id="hero-heading">{{ site.role }}</h1>
+    <p class="hero-subtitle">{{ pilot.intro }}</p>
+    <div class="hero-actions">
+      <a href="{{ '/cv/' | url }}" class="cta-button cta-button--solid">View my flying CV</a>
+      <a href="{{ '/contact/' | url }}" class="cta-button">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band" aria-labelledby="stats-heading">
+  <div class="container container--tight">
+    <h2 id="stats-heading" class="visually-hidden">Flying in numbers</h2>
+    <dl class="stats">
+      {% for stat in pilot.stats %}
+      <div class="stat">
+        <dt>{{ stat.label }}</dt>
+        <dd>{{ stat.value | number }}{% if stat.unit %} <span class="stat-unit">{{ stat.unit }}</span>{% endif %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section aria-labelledby="flights-heading">
+  <div class="container">
+    <h2 id="flights-heading">Notable flights</h2>
+    <div class="card-grid">
+      {% for flight in pilot.flights | limit(3) %}
+      <article class="card">
+        <p class="card-meta">{{ flight.date }} · {{ flight.site }}</p>
+        <h3>{% if flight.url %}<a href="{{ flight.url }}" rel="noopener noreferrer">{{ flight.title }}</a>{% else %}{{ flight.title }}{% endif %}</h3>
+        <p>{{ flight.summary }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <a href="{{ '/cv/' | url }}" class="view-all">Full flying CV &#8594;</a>
+  </div>
+</section>

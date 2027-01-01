@@ -1,0 +1,64 @@
+{
+  "_README": "EXAMPLE CONTENT. Replace everything in this file with your own details. Each list appears on the site in the order written here, so put the most recent entries first.",
+
+  "intro": "Cross-country paraglider pilot based in the Yorkshire Dales, flying in the UK and the Alps since 2015.",
+
+  "stats": [
+    { "value": 650, "unit": "hrs", "label": "Airtime" },
+    { "value": 1200, "unit": "", "label": "Flights logged" },
+    { "value": 142, "unit": "km", "label": "Personal best XC" },
+    { "value": 10, "unit": "yrs", "label": "Flying" }
+  ],
+
+  "qualifications": [
+    { "title": "Advanced Pilot rating", "issuer": "BHPA", "date": "2021" },
+    { "title": "Tandem pilot rating", "issuer": "BHPA", "date": "2020" },
+    { "title": "Club Pilot rating", "issuer": "BHPA", "date": "2016" },
+    { "title": "SIV / manoeuvres course", "issuer": "Example SIV school, Lake Annecy", "date": "2019" },
+    { "title": "First aid for outdoor activities", "issuer": "Example provider", "date": "2024" }
+  ],
+
+  "flights": [
+    {
+      "title": "142 km out-and-return",
+      "site": "Example site, Alps",
+      "date": "July 2025",
+      "summary": "Personal best distance, 6 hours 20 minutes in the air on a strong spring day.",
+      "url": ""
+    },
+    {
+      "title": "87 km open distance",
+      "site": "Example site, Yorkshire Dales",
+      "date": "May 2024",
+      "summary": "UK personal best, launching early and riding a sea-breeze front.",
+      "url": ""
+    },
+    {
+      "title": "First 100 km FAI triangle",
+      "site": "Example site, Alps",
+      "date": "June 2023",
+      "summary": "Closed a 100 km triangle for the first time.",
+      "url": ""
+    }
+  ],
+
+  "competitions": [
+    { "event": "Example national league, round 3", "year": "2025", "result": "12th overall, 3rd in Sport class" },
+    { "event": "Example open competition", "year": "2024", "result": "18th overall" },
+    { "event": "Example regional XC league", "year": "2023", "result": "Winner" }
+  ],
+
+  "roles": [
+    { "title": "Tandem pilot", "organisation": "Example paragliding school", "dates": "2020 to present", "detail": "Around 300 commercial tandem flights." },
+    { "title": "Club safety officer", "organisation": "Example paragliding club", "dates": "2022 to present", "detail": "Site briefings, incident reporting and new pilot mentoring." }
+  ],
+
+  "equipment": [
+    { "type": "Wing", "item": "Example EN-C wing" },
+    { "type": "Harness", "item": "Example pod harness" },
+    { "type": "Reserve", "item": "Example square reserve, repacked every 6 months" },
+    { "type": "Instruments", "item": "Example vario with GPS and live tracking" }
+  ],
+
+  "sponsors": []
+}

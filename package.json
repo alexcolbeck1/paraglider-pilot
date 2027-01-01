@@ -1,0 +1,17 @@
+{
+  "name": "paraglider-pilot",
+  "version": "1.0.0",
+  "description": "Paragliding pilot CV website",
+  "private": true,
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "clean": "rm -rf _site"
+  },
+  "keywords": ["eleventy", "paragliding", "cv"],
+  "author": "Alex Colbeck",
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}

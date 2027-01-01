@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ pageTitle or (title + " | " + site.name + ", " + site.role) }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="{{ '/js/nav.js' | url }}" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <nav aria-label="Main navigation">
+      <div class="nav-container">
+        <div class="logo-wrapper">
+          <img src="{{ '/images/alex.jpg' | url }}" alt="" class="profile-image">
+          <a href="{{ '/' | url }}" class="logo">{{ site.name }} - {{ site.role }}</a>
+        </div>
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="{{ '/' | url }}" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{{ '/cv/' | url }}" {% if page.url == "/cv/" %}aria-current="page"{% endif %}>Flying CV</a></li>
+          <li><a href="{{ '/contact/' | url }}" {% if page.url == "/contact/" %}aria-current="page"{% endif %}>Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    {{ content | safe }}
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p>&copy; {{ build.year }} {{ site.name }}</p>
+      <p>
+        <a href="mailto:{{ site.email }}">Email</a>
+        {%- for link in site.links %} | <a href="{{ link.url }}" rel="noopener noreferrer">{{ link.label }}</a>{% endfor %}
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
