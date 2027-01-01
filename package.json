@@ -8,10 +8,15 @@
     "build": "eleventy",
     "clean": "rm -rf _site"
   },
-  "keywords": ["eleventy", "paragliding", "cv"],
+  "keywords": [
+    "eleventy",
+    "paragliding",
+    "cv"
+  ],
   "author": "Alex Colbeck",
   "license": "MIT",
   "devDependencies": {
-    "@11ty/eleventy": "^2.0.1"
+    "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy-img": "^6.0.4"
   }
 }

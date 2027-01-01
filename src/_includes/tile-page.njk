@@ -1,0 +1,49 @@
+---
+layout: base.njk
+---
+{% set gallery = gallery | usable %}
+<article class="container container--narrow tile-page">
+  <a href="{{ '/' | url }}" class="view-all">&#8592; Back to home</a>
+  <h1>{{ title }}</h1>
+  {% if meta %}<p class="lede">{{ meta }}</p>{% endif %}
+  {% photo image, imageAlt, "(min-width: 800px) 760px, 100vw", "tile-page-image", "eager" %}
+  {% if imageCredit %}<p class="credit">Photo: {{ imageCredit }}</p>{% endif %}
+  {{ content | safe }}
+  {% if gallery.length %}
+  <section aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">More images</h2>
+    <div class="gallery">
+      {% for item in gallery %}
+      <figure>
+        <a href="{% photoUrl item.file %}">
+          {% photo item.file, item.alt, "(min-width: 660px) 380px, 100vw" %}
+          <span class="visually-hidden">(view larger)</span>
+        </a>
+        {% if item.caption or item.credit %}
+        <figcaption>
+          {{ item.caption }}
+          {% if item.credit %}<span class="credit">Photo: {{ item.credit }}</span>{% endif %}
+        </figcaption>
+        {% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# Full-screen viewer. Without JavaScript, images open on their own instead #}
+  <dialog class="viewer" aria-label="Image viewer">
+    <div class="viewer-bar">
+      <p class="viewer-count"></p>
+      <button type="button" data-action="close">Close</button>
+    </div>
+    <img src="data:," alt="">
+    <div class="viewer-caption"></div>
+    <div class="viewer-bar viewer-nav">
+      <button type="button" data-action="previous">Previous</button>
+      <button type="button" data-action="next">Next</button>
+    </div>
+    <p class="visually-hidden" aria-live="polite"></p>
+  </dialog>
+  <script src="{{ '/js/gallery.js' | url }}" defer></script>
+  {% endif %}
+</article>

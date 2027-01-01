@@ -3,8 +3,5 @@
   "role": "Paraglider pilot",
   "description": "Paragliding CV for Alex Colbeck: qualifications, flying experience, competition results and equipment.",
   "email": "you@example.com",
-  "links": [
-    { "label": "Instagram", "url": "https://www.instagram.com/" },
-    { "label": "XContest", "url": "https://www.xcontest.org/" }
-  ]
+  "links": []
 }
